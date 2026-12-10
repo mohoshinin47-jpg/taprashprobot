@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/taprashprobot/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CoinBox Bot</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+
+    <!-- Ensure Telegram WebApp user exists so RichAds tg-ob.js doesn't fail with 'Telegram ID not found' -->
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          if (!window.Telegram) window.Telegram = {};
+          if (!window.Telegram.WebApp) window.Telegram.WebApp = {};
+          if (!window.Telegram.WebApp.initDataUnsafe) window.Telegram.WebApp.initDataUnsafe = {};
+          if (!window.Telegram.WebApp.initDataUnsafe.user) {
+            window.Telegram.WebApp.initDataUnsafe.user = {
+              id: 8909616907,
+              first_name: "Test",
+              last_name: "User",
+              username: "testuser"
+            };
+          }
+        } catch (e) {}
+      });
+    </script>
+
+    <!-- RichAds Telegram Mini App SDK (Interstitial Banner) -->
+    <script src="https://richinfo.co/richpartners/telegram/js/tg-ob.js"></script>
+    <script>
+      window.addEventListener('DOMContentLoaded', () => {
+        try {
+          if (typeof TelegramAdsController !== 'undefined') {
+            window.TelegramAdsController = new TelegramAdsController();
+            window.TelegramAdsController.initialize({
+              pubId: "1012371",
+              appId: "9827",
+            });
+          }
+        } catch (e) {
+          console.error("RichAds Controller Init Error:", e);
+        }
+      });
+    </script>
+    <!-- Monetag Telegram Mini App SDK Core Distribution Layer -->
+<!--    <script src="https://libtl.com/sdk.js" data-zone="11072083" data-sdk="show_11072083"></script>-->
+    <script type="module" crossorigin src="/taprashprobot/assets/index-B4zbAD3X.js"></script>
+    <link rel="stylesheet" crossorigin href="/taprashprobot/assets/index-QwxdsGaj.css">
+  </head>
+  <body>
+    <div id="root"></div>
+  </body>
+</html>
